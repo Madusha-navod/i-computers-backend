@@ -1,0 +1,31 @@
+import Student from "../models/student.js";
+
+export function getAllStudents(req,res){
+        Student.find().then(
+            (students)=>{
+                res.json(students)
+            }
+        );
+    }
+
+
+export async function getAllStudentsNew(req,res) {
+    try {
+    const students = await Student.find();
+    res.json(students);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+}  
+
+export function createStudent(req,res){
+        const newStudent = new Student(req.body);
+        newStudent.save().then(
+            ()=>{
+                res.json({
+                    message : "Student Added Successfully"
+                })
+            }
+        )
+    }
+
