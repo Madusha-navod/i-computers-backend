@@ -3,6 +3,9 @@ import mongoose from 'mongoose';
 import userRouter from './routers/userRouter.js';
 import productRouter from './routers/productRouter.js';
 import authenticate from './middlewares/authenticate.js';
+import dotenv from 'dotenv';
+
+dotenv.config();
 // Temporarily set DNS servers to avoid potential issues with MongoDB Atlas connectivity
 import dns from "node:dns";
 
@@ -10,7 +13,7 @@ import dns from "node:dns";
 
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
-const mongoDBURI = "mongodb+srv://admin:1234@cluster0.h5kfwm5.mongodb.net/dev?appName=Cluster0"
+const mongoDBURI = process.env.MONGO_URI 
 
 mongoose.connect(mongoDBURI).then(
     ()=>{
@@ -29,6 +32,6 @@ app.use("/users", userRouter)
 app.use("/products", productRouter)
 
 app.listen(3000, () => {
-    console.log("Server Started Successfully")
-    console.log("Server Connected to Port 3000")
+    console.log("Server Started Successfully on port 3000")
+    
 })
