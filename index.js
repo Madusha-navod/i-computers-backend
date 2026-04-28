@@ -4,6 +4,7 @@ import userRouter from './routers/userRouter.js';
 import productRouter from './routers/productRouter.js';
 import authenticate from './middlewares/authenticate.js';
 import dotenv from 'dotenv';
+import cors from 'cors';
 
 dotenv.config();
 // Temporarily set DNS servers to avoid potential issues with MongoDB Atlas connectivity
@@ -24,12 +25,13 @@ mongoose.connect(mongoDBURI).then(
 
 const app = express()
 
+app.use(cors())
 app.use(express.json())
 
 app.use(authenticate)
 
-app.use("/users", userRouter)
-app.use("/products", productRouter)
+app.use("/api/users", userRouter)
+app.use("/api/products", productRouter)
 
 app.listen(3000, () => {
     console.log("Server Started Successfully on port 3000")
