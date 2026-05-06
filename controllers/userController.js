@@ -68,11 +68,15 @@ export async function loginUser(req,res){
                 isEmailVerified : user.isEmailVerified,
                 image : user.image
              },
-             process.env.JWT_SECRET_KEY
+             process.env.JWT_SECRET_KEY,
+                { 
+                    expiresIn: "12h" 
+                }
             )
             res.json({ 
                 message : "Login successful",
-                token : token
+                token : token,
+                isAdmin : user.isAdmin
             })
         }else{
             res.status(401).json({ 
